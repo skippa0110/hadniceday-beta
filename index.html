@@ -8,16 +8,39 @@
     </canvas>
 </div>
 
+
+<div id="battle">
+    <div style="background-color:red;
+    width:200px; height:200px;
+    margin:auto;"></div>
+    <h1>敵が現れた！</h1>
+    <p id="e_hp">敵のHP:25</p>
+    <button onclick="attack()">攻撃:5ダメージ</button>
+    <p id="action">行動</p>
+</div>
+<div id="win">
+    <button onclick="back()">戻る</button>
+</div>
+
 <script>
+    //初期設定
         document.getElementById("game").style.display="none";
+        document.getElementById("battle").style.display="none";
+        document.getElementById("win").style.display="none";
+    //スタート
     function game_start() {
         document.getElementById("start").style.display="none";
         document.getElementById("game").style.display="block";
     }
+    //初期位置
     let x=180;
     let y=130;
     let e_x=400;
     let e_y=300;
+
+    //敵設定
+    let e_hp=25;
+
     let ctx=document.getElementById("screen").getContext("2d");
     function draw() {   
         ctx.clearRect(0,0,800,600);
@@ -30,11 +53,31 @@
         //敵
         ctx.fillStyle="red";
         ctx.fillRect(e_x,e_y,40,40);
+        //接触による戦闘準備
         if (x==e_x && y==e_y) {
-            
+            document.getElementById("battle").style.display="block";
+            document.getElementById("game").style.display="none";
         }
     }
+    //戦闘設定
+    function attack() {
+         e_hp-=5
+         document.getElementById("action").textContent="5ダメージ与えた！"
+         document.getElementById("e_hp").textContent="敵のHP:"+e_hp;
+         if (e_hp<=0) {
+            document.getElementById("action").textContent="勝利！"
+            document.getElementById("win").style.display="block";
+            document.getElementById("battle").style.display="none";
+         }
+    }
+    function back() {
+        document.getElementById("battle").style.display="none";
+        document.getElementById("game").style.display="block";
+        document.getElementById("win").style.display="none";
+                 
+    }
     draw();
+    //操作
     document.addEventListener("keydown",function(event) {
         if (event.key=="d") {
             x+=10;
