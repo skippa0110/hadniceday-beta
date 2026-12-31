@@ -1,0 +1,57 @@
+<div id="start">
+<h1>had nice day</h1>
+<button onclick="game_start()">start</button>
+</div>
+
+<div id="game">
+    <canvas id="screen" width="800" height="600">
+    </canvas>
+</div>
+
+<script>
+        document.getElementById("game").style.display="none";
+    function game_start() {
+        document.getElementById("start").style.display="none";
+        document.getElementById("game").style.display="block";
+    }
+    let x=180;
+    let y=130;
+    let e_x=400;
+    let e_y=300;
+    let ctx=document.getElementById("screen").getContext("2d");
+    function draw() {   
+        ctx.clearRect(0,0,800,600);
+        //背景
+        ctx.fillStyle="green";
+        ctx.fillRect(0,0,800,600);
+        //勇者
+        ctx.fillStyle="blue";
+        ctx.fillRect(x,y,40,40);
+        //敵
+        ctx.fillStyle="red";
+        ctx.fillRect(e_x,e_y,40,40);
+        if (x==e_x && y==e_y) {
+            
+        }
+    }
+    draw();
+    document.addEventListener("keydown",function(event) {
+        if (event.key=="d") {
+            x+=10;
+            draw();
+        }
+        if (event.key=="a") {
+            x-=10;
+            draw();
+        }
+        if (event.key=="w") {
+            y-=10;
+            draw();
+        }
+        if (event.key=="s") {
+            y+=10;
+            draw();
+        }
+    });
+
+</script>
